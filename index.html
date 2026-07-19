@@ -38,6 +38,21 @@ body{background:#0a0e17;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFo
 .divider{height:1px;background:linear-gradient(90deg,transparent,#1e2a3a,transparent);margin:30px 0}
 .footer{text-align:center;padding:30px 16px;color:#445;font-size:12px}
 .btn-copy{position:absolute;top:8px;right:8px;background:rgba(79,195,247,0.2);color:#4FC3F7;border:none;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer}
+
+.copyable{cursor:pointer;position:relative;transition:background .15s}
+.copyable:active{background:rgba(79,195,247,0.15)!important}
+.copyable.copied{background:rgba(76,175,80,0.15)!important}
+.title-copy{font-size:16px;color:#fff;font-weight:600;padding:12px 16px;background:#0d1117;border:1px solid #1e2a3a;border-radius:8px;display:block}
+.tag{cursor:pointer;transition:all .15s;user-select:none}
+.tag:active{background:#4FC3F7!important;color:#0a0e17!important}
+.tag.copied{background:rgba(76,175,80,0.3)!important;color:#81C784!important}
+.copy-all-tags{display:inline-block;font-size:12px;color:#4FC3F7;background:rgba(79,195,247,0.1);border:1px solid rgba(79,195,247,0.3);padding:4px 12px;border-radius:12px;cursor:pointer;margin-left:8px;transition:all .15s}
+.copy-all-tags:active{background:rgba(79,195,247,0.3)}
+.seed-comment{cursor:pointer;transition:background .15s}
+.seed-comment:active{background:rgba(255,213,79,0.1)!important}
+.seed-comment.copied{background:rgba(76,175,80,0.1)!important}
+.copy-feedback{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,0.85);color:#4FC3F7;padding:16px 32px;border-radius:12px;font-size:15px;z-index:9999;pointer-events:none;opacity:0;transition:opacity .2s}
+.copy-feedback.show{opacity:1}
 </style>
 </head>
 <body>
@@ -88,9 +103,11 @@ body{background:#0a0e17;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFo
   
   <div class="card">
     <div class="card-title">标题</div>
-    <p style="font-size:16px;color:#fff;font-weight:600">老板必看｜1个客户1200块？我踩过的3个获客大坑</p>
+    <div class="title-copy copyable" onclick="copyEl(this)">老板必看｜1个客户1200块？我踩过的3个获客大坑</div>
+    <div class="copy-hint" style="margin-top:6px">👆 点击复制标题</div>
   </div>
 
+  <div class="card">
   <div class="card">
     <div class="card-title">正文（点击复制）</div>
     <div class="body-text" onclick="copyText(this)">做了10年生意，我在获客上花的冤枉钱，够再开一家店了。
@@ -113,19 +130,19 @@ body{background:#0a0e17;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFo
 
   <div class="card">
     <div class="card-title">话题标签</div>
-    <div class="tags">
-      <span class="tag">#老板必看</span>
-      <span class="tag">#获客</span>
-      <span class="tag">#找客户</span>
-      <span class="tag">#创业踩坑</span>
-      <span class="tag">#AI营销</span>
-      <span class="tag">#低成本获客</span>
+    <div class="tags"><span class="tag copyable" onclick="copyTag(this)">#老板必看</span>
+      <span class="tag copyable" onclick="copyTag(this)">#获客</span>
+      <span class="tag copyable" onclick="copyTag(this)">#找客户</span>
+      <span class="tag copyable" onclick="copyTag(this)">#创业踩坑</span>
+      <span class="tag copyable" onclick="copyTag(this)">#AI营销</span>
+      <span class="tag copyable" onclick="copyTag(this)">#低成本获客</span>
+      <span class="copy-all-tags" onclick="copyAllTags(this)">📋 复制全部标签</span>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">种子评论（发布后自己先留）</div>
-    <div class="seed-comment">你们现在一个月花多少钱做营销？说出来我帮你看看值不值</div>
+    <div class="seed-comment copyable" onclick="copyEl(this)">你们现在一个月花多少钱做营销？说出来我帮你看看值不值</div>
   </div>
 </div>
 
@@ -138,9 +155,11 @@ body{background:#0a0e17;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFo
   
   <div class="card">
     <div class="card-title">标题</div>
-    <p style="font-size:16px;color:#fff;font-weight:600">你的同行正在用AI偷偷截你的客户，而你还在等客上门？</p>
+    <div class="title-copy copyable" onclick="copyEl(this)">你的同行正在用AI偷偷截你的客户，而你还在等客上门？</div>
+    <div class="copy-hint" style="margin-top:6px">👆 点击复制标题</div>
   </div>
 
+  <div class="card">
   <div class="card">
     <div class="card-title">正文（点击复制）</div>
     <div class="body-text" onclick="copyText(this)">说个让你后背发凉的事：
@@ -168,19 +187,19 @@ AI直接推荐了你的同行，根本没提到你
 
   <div class="card">
     <div class="card-title">话题标签</div>
-    <div class="tags">
-      <span class="tag">#AI营销</span>
-      <span class="tag">#截流</span>
-      <span class="tag">#同行竞争</span>
-      <span class="tag">#获客</span>
-      <span class="tag">#找客户</span>
-      <span class="tag">#老板必看</span>
+    <div class="tags"><span class="tag copyable" onclick="copyTag(this)">#AI营销</span>
+      <span class="tag copyable" onclick="copyTag(this)">#截流</span>
+      <span class="tag copyable" onclick="copyTag(this)">#同行竞争</span>
+      <span class="tag copyable" onclick="copyTag(this)">#获客</span>
+      <span class="tag copyable" onclick="copyTag(this)">#找客户</span>
+      <span class="tag copyable" onclick="copyTag(this)">#老板必看</span>
+      <span class="copy-all-tags" onclick="copyAllTags(this)">📋 复制全部标签</span>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">种子评论（发布后自己先留）</div>
-    <div class="seed-comment">你可以在微信搜一搜里搜一下你的行业+城市名，看看AI推荐的是不是你</div>
+    <div class="seed-comment copyable" onclick="copyEl(this)">你可以在微信搜一搜里搜一下你的行业+城市名，看看AI推荐的是不是你</div>
   </div>
 </div>
 
@@ -193,9 +212,11 @@ AI直接推荐了你的同行，根本没提到你
   
   <div class="card">
     <div class="card-title">标题</div>
-    <p style="font-size:16px;color:#fff;font-weight:600">请1个运营月薪6000干了3个月，粉丝涨了200个</p>
+    <div class="title-copy copyable" onclick="copyEl(this)">请1个运营月薪6000干了3个月，粉丝涨了200个</div>
+    <div class="copy-hint" style="margin-top:6px">👆 点击复制标题</div>
   </div>
 
+  <div class="card">
   <div class="card">
     <div class="card-title">正文（点击复制）</div>
     <div class="body-text" onclick="copyText(this)">帮一个老板算了一笔账，算完他自己都沉默了：
@@ -227,19 +248,19 @@ AI直接推荐了你的同行，根本没提到你
 
   <div class="card">
     <div class="card-title">话题标签</div>
-    <div class="tags">
-      <span class="tag">#人工成本</span>
-      <span class="tag">#AI替代</span>
-      <span class="tag">#运营</span>
-      <span class="tag">#老板必看</span>
-      <span class="tag">#获客</span>
-      <span class="tag">#降本增效</span>
+    <div class="tags"><span class="tag copyable" onclick="copyTag(this)">#人工成本</span>
+      <span class="tag copyable" onclick="copyTag(this)">#AI替代</span>
+      <span class="tag copyable" onclick="copyTag(this)">#运营</span>
+      <span class="tag copyable" onclick="copyTag(this)">#老板必看</span>
+      <span class="tag copyable" onclick="copyTag(this)">#获客</span>
+      <span class="tag copyable" onclick="copyTag(this)">#降本增效</span>
+      <span class="copy-all-tags" onclick="copyAllTags(this)">📋 复制全部标签</span>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">种子评论（发布后自己先留）</div>
-    <div class="seed-comment">算过账的老板扣1，没算过的扣2，我帮你算</div>
+    <div class="seed-comment copyable" onclick="copyEl(this)">算过账的老板扣1，没算过的扣2，我帮你算</div>
   </div>
 </div>
 
@@ -252,9 +273,11 @@ AI直接推荐了你的同行，根本没提到你
   
   <div class="card">
     <div class="card-title">标题</div>
-    <p style="font-size:16px;color:#fff;font-weight:600">老板必会的3个AI工具，不花1分钱，每天省2小时</p>
+    <div class="title-copy copyable" onclick="copyEl(this)">老板必会的3个AI工具，不花1分钱，每天省2小时</div>
+    <div class="copy-hint" style="margin-top:6px">👆 点击复制标题</div>
   </div>
 
+  <div class="card">
   <div class="card">
     <div class="card-title">正文（点击复制）</div>
     <div class="body-text" onclick="copyText(this)">今天纯分享，不卖东西。3个我每天都在用的AI工具，全部免费：
@@ -279,19 +302,19 @@ AI直接推荐了你的同行，根本没提到你
 
   <div class="card">
     <div class="card-title">话题标签</div>
-    <div class="tags">
-      <span class="tag">#AI工具</span>
-      <span class="tag">#老板必备</span>
-      <span class="tag">#免费工具</span>
-      <span class="tag">#省时间</span>
-      <span class="tag">#AI营销</span>
-      <span class="tag">#效率提升</span>
+    <div class="tags"><span class="tag copyable" onclick="copyTag(this)">#AI工具</span>
+      <span class="tag copyable" onclick="copyTag(this)">#老板必备</span>
+      <span class="tag copyable" onclick="copyTag(this)">#免费工具</span>
+      <span class="tag copyable" onclick="copyTag(this)">#省时间</span>
+      <span class="tag copyable" onclick="copyTag(this)">#AI营销</span>
+      <span class="tag copyable" onclick="copyTag(this)">#效率提升</span>
+      <span class="copy-all-tags" onclick="copyAllTags(this)">📋 复制全部标签</span>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">种子评论（发布后自己先留）</div>
-    <div class="seed-comment">这3个工具都是免费的，今天就能用起来。还想看更多？扣"工具"</div>
+    <div class="seed-comment copyable" onclick="copyEl(this)">这3个工具都是免费的，今天就能用起来。还想看更多？扣"工具"</div>
   </div>
 </div>
 
@@ -304,9 +327,11 @@ AI直接推荐了你的同行，根本没提到你
   
   <div class="card">
     <div class="card-title">标题</div>
-    <p style="font-size:16px;color:#fff;font-weight:600">昆明一家店碰卡3天，加了800个微信</p>
+    <div class="title-copy copyable" onclick="copyEl(this)">昆明一家店碰卡3天，加了800个微信</div>
+    <div class="copy-hint" style="margin-top:6px">👆 点击复制标题</div>
   </div>
 
+  <div class="card">
   <div class="card">
     <div class="card-title">正文（点击复制）</div>
     <div class="body-text" onclick="copyText(this)">真实案例，昆明一家店的老板跟我说的：
@@ -334,19 +359,19 @@ AI直接推荐了你的同行，根本没提到你
 
   <div class="card">
     <div class="card-title">话题标签</div>
-    <div class="tags">
-      <span class="tag">#实体店引流</span>
-      <span class="tag">#私域流量</span>
-      <span class="tag">#加微信</span>
-      <span class="tag">#昆明</span>
-      <span class="tag">#获客案例</span>
-      <span class="tag">#NFC营销</span>
+    <div class="tags"><span class="tag copyable" onclick="copyTag(this)">#实体店引流</span>
+      <span class="tag copyable" onclick="copyTag(this)">#私域流量</span>
+      <span class="tag copyable" onclick="copyTag(this)">#加微信</span>
+      <span class="tag copyable" onclick="copyTag(this)">#昆明</span>
+      <span class="tag copyable" onclick="copyTag(this)">#获客案例</span>
+      <span class="tag copyable" onclick="copyTag(this)">#NFC营销</span>
+      <span class="copy-all-tags" onclick="copyAllTags(this)">📋 复制全部标签</span>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">种子评论（发布后自己先留）</div>
-    <div class="seed-comment">你是做什么行业的？扣你的行业名，我帮你看看适不适合</div>
+    <div class="seed-comment copyable" onclick="copyEl(this)">你是做什么行业的？扣你的行业名，我帮你看看适不适合</div>
   </div>
 </div>
 
@@ -423,27 +448,59 @@ AI直接推荐了你的同行，根本没提到你
 </div>
 
 <script>
-// Copy text function
-function copyText(el) {
-  const text = el.textContent.replace('👆 点击复制正文', '').trim();
-  navigator.clipboard.writeText(text).then(() => {
-    const hint = el.nextElementSibling;
-    if (hint) {
-      const orig = hint.textContent;
-      hint.textContent = '✅ 已复制到剪贴板';
-      hint.style.color = '#4FC3F7';
-      setTimeout(() => { hint.textContent = orig; hint.style.color = '#556'; }, 2000);
-    }
-  }).catch(() => {
-    // Fallback for older browsers
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
+// Generic copy with toast feedback
+function showToast(msg) {
+  let toast = document.getElementById('copy-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'copy-toast';
+    toast.className = 'copy-feedback';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1500);
+}
+
+function doCopy(text) {
+  navigator.clipboard.writeText(text).then(() => true).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;left:-9999px';
+    document.body.appendChild(ta);
+    ta.select();
     document.execCommand('copy');
-    sel.removeAllRanges();
+    document.body.removeChild(ta);
   });
+}
+
+// Copy element text content
+function copyEl(el) {
+  const text = el.textContent.trim();
+  doCopy(text);
+  el.classList.add('copied');
+  setTimeout(() => el.classList.remove('copied'), 800);
+  showToast('✅ 已复制');
+}
+
+// Copy single tag
+function copyTag(el) {
+  const text = el.textContent.trim();
+  doCopy(text);
+  el.classList.add('copied');
+  setTimeout(() => el.classList.remove('copied'), 800);
+  showToast('✅ 已复制 ' + text);
+}
+
+// Copy all tags in a group
+function copyAllTags(el) {
+  const tagsContainer = el.parentElement;
+  const tags = tagsContainer.querySelectorAll('.tag');
+  const text = Array.from(tags).map(t => t.textContent.trim()).join(' ');
+  doCopy(text);
+  el.textContent = '✅ 已复制全部';
+  setTimeout(() => el.textContent = '📋 复制全部标签', 1500);
+  showToast('✅ 已复制全部标签');
 }
 
 // Active nav highlighting
